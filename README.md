@@ -13,6 +13,8 @@ Mistral AI's kodningsagent Vibe Code sker gennem Agent Client Protocol
   og `session/request_permission`.
 - `install.sh` — one-command setup, der kører på selve telefonen.
 - `bin/vibe-jolla` — wrapper installeret i `~/bin`.
+- `sailfish-app/` — GUI-applikation til Sailfish OS (QML/Silica + Python
+  via PyOtherSide). Appen "Skrynja 3" vises i app-menuen efter install.
 
 ## Hurtig start på Jolla Phone 2026 (én kommando)
 
@@ -36,7 +38,19 @@ vibe-jolla "ret fejlen i main.py" --cwd ~/Documents/mitprojekt
 vibe-jolla --no-auto-approve      # interaktiv session, godkend hver tilladelse
 ```
 
-Se `vibe-acp-jolla/README.md` for detaljer.
+## GUI-app (Sailfish OS)
+
+Efter `install.sh` ligger appen i app-menuen som **Skrynja 3**:
+chat-lignende grænseflade med streaming af svar, tool-calls og en
+dialog til `session/request_permission`. Arbejdsmappe vælges øverst;
+"Tilslut" genstarter ACP-sessionen (initialize → session/new).
+
+- `sailfish-app/qml/` — QML/Silica (startsiden, side, cover)
+- `sailfish-app/qml/acpbridge.py` — PyOtherSide-bro, der kører `vibe-acp`
+  og streamer `session/update`-hændelser til QML
+- `sailfish-app/skrynja3.desktop`, `sailfish-app/icon.png`
+
+Se `vibe-acp-jolla/README.md` for protokol-detaljer.
 
 ## Licens
 

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Desktop Entry]
+Type=Application
+Name=Skrynja 3
+Exec=sailfish-qml /usr/share/skrynja3/qml/skrynja3.qml
+Icon=/usr/share/skrynja3/icon.png
+X-Nemo-Application-Type=no-single-instance
+Categories=Development;

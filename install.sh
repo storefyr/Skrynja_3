@@ -30,10 +30,21 @@ mkdir -p "$BIN"
 cp "$DEST/bin/vibe-jolla" "$BIN/vibe-jolla"
 chmod +x "$BIN/vibe-jolla"
 
+echo "==> Installerer GUI-appen Skrynja 3 (Sailfish OS)"
+devel-su pkcon install -y python3-pyotherside >/dev/null 2>&1 || true
+devel-su pkcon install -y sailfish-qml >/dev/null 2>&1 || true
+devel-su mkdir -p /usr/share/skrynja3/qml
+devel-su cp "$DEST/sailfish-app/qml/"*.qml "$DEST/sailfish-app/qml/acpbridge.py" /usr/share/skrynja3/qml/
+devel-su cp -r "$DEST/sailfish-app/qml/pages" "$DEST/sailfish-app/qml/cover" /usr/share/skrynja3/qml/
+devel-su cp "$DEST/sailfish-app/icon.png" /usr/share/skrynja3/
+devel-su cp "$DEST/sailfish-app/skrynja3.desktop" /usr/share/applications/
+devel-su update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
+
 cat <<EOF
 
 Færdig. På Jolla Phone 2026:
   export PATH="$HOME/.local/bin:$BIN:\$PATH"
   export MISTRAL_API_KEY=...   # eller kør 'vibe' én gang for at logge ind
   vibe-jolla "ret fejlen i main.py" --cwd ~/Documents/mitprojekt
+  # eller åbn GUI-appen "Skrynja 3" fra app-menuen
 EOF
