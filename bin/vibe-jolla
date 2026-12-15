@@ -1,0 +1,5 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+export PATH="$HOME/.local/bin:$HOME/bin:$PATH"
+CLIENT="$HOME/Documents/Skrynja_3/vibe-acp-jolla/vibe_acp_client.py"
+exec python3 "$CLIENT" "$@"
