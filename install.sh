@@ -40,19 +40,19 @@ install -m 755 "$VIBE_BIN" "$HOME/.local/bin/vibe-acp"
 rm -rf "$TMP"
 echo "vibe-acp $VIBE_TAG installeret i $HOME/.local/bin/vibe-acp"
 
-echo "==> Installerer vibe-jolla"
+echo "==> Installerer vibe-jolla (delprojekt acp-klient)"
 mkdir -p "$BIN"
-cp "$DEST/bin/vibe-jolla" "$BIN/vibe-jolla"
+cp "$DEST/delprojekter/acp-klient/vibe-jolla" "$BIN/vibe-jolla"
 chmod +x "$BIN/vibe-jolla"
 
-echo "==> Installerer GUI-appen Skrynja 3 (Sailfish OS)"
+echo "==> Installerer GUI-appen Skrynja 3 (delprojekt sailfish-gui)"
 devel-su pkcon install -y python3-pyotherside >/dev/null 2>&1 || true
 devel-su pkcon install -y sailfish-qml >/dev/null 2>&1 || true
 devel-su mkdir -p /usr/share/skrynja3/qml
-devel-su cp "$DEST/sailfish-app/qml/"*.qml "$DEST/sailfish-app/qml/acpbridge.py" /usr/share/skrynja3/qml/
-devel-su cp -r "$DEST/sailfish-app/qml/pages" "$DEST/sailfish-app/qml/cover" /usr/share/skrynja3/qml/
-devel-su cp "$DEST/sailfish-app/icon.png" /usr/share/skrynja3/
-devel-su cp "$DEST/sailfish-app/skrynja3.desktop" /usr/share/applications/
+devel-su cp "$DEST/delprojekter/sailfish-gui/qml/"*.qml "$DEST/delprojekter/sailfish-gui/qml/acpbridge.py" /usr/share/skrynja3/qml/
+devel-su cp -r "$DEST/delprojekter/sailfish-gui/qml/pages" "$DEST/delprojekter/sailfish-gui/qml/cover" /usr/share/skrynja3/qml/
+devel-su cp "$DEST/delprojekter/sailfish-gui/icon.png" /usr/share/skrynja3/
+devel-su cp "$DEST/delprojekter/sailfish-gui/skrynja3.desktop" /usr/share/applications/
 devel-su update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
 
 cat <<EOF
