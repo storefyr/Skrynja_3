@@ -1,4 +1,6 @@
-# Vibe ACP-klient til Jolla Phone 2026 (Sailfish OS 5)
+# Delprojekt: acp-klient
+
+Vibe ACP-klient til Jolla Phone 2026 (Sailfish OS 5) — delprojekt under Skrynja_3.
 
 Udveksler data med Mistral AI's kodningsagent Vibe Code gennem Agent Client
 Protocol (vibe-acp). Ren Python 3, målrettet Sailfish OS på Jolla Phone 2026
@@ -28,7 +30,7 @@ som alternativ.
 Direkte uden wrapper:
 
 ```sh
-python3 ~/Documents/Skrynja_3/vibe-acp-jolla/vibe_acp_client.py "prompt" --cwd ~/Documents
+python3 ~/Documents/Skrynja_3/delprojekter/acp-klient/vibe_acp_client.py "prompt" --cwd ~/Documents
 ```
 
 Miljøvariablen `VIBE_ACP_BIN` kan pege på en alternativ sti til `vibe-acp`.
