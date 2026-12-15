@@ -20,10 +20,25 @@ else
     git clone "$REPO_URL" "$DEST"
 fi
 
-echo "==> Installerer Mistral Vibe (vibe + vibe-acp)"
-python3 -m ensurepip --user 2>/dev/null || true
-python3 -m pip install --user --upgrade pip
-python3 -m pip install --user mistral-vibe
+echo "==> Henter standalone vibe-acp (linux aarch64) fra Mistral's GitHub-releases"
+VIBE_REPO="mistralai/mistral-vibe"
+VIBE_TAG="$(curl -sIL -o /dev/null -w '%{url_effective}' "https://github.com/${VIBE_REPO}/releases/latest" | sed -E 's#.*/releases/tag/##')"
+case "$VIBE_TAG" in
+    v[0-9]*.[0-9]*.[0-9]*) ;;
+    *) echo "FEJL: kunne ikke løse seneste vibe-tag via redirect, fik: $VIBE_TAG"; exit 1 ;;
+esac
+VIBE_VER="${VIBE_TAG#v}"
+ASSET="vibe-acp-linux-aarch64-${VIBE_VER}.tar.gz"
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+curl -fsSL "https://github.com/${VIBE_REPO}/releases/download/${VIBE_TAG}/${ASSET}" -o "$TMP/$ASSET"
+mkdir -p "$TMP/x" "$HOME/.local/bin"
+tar -xzf "$TMP/$ASSET" -C "$TMP/x"
+VIBE_BIN="$(find "$TMP/x" -type f -name vibe-acp | head -1)"
+[ -n "$VIBE_BIN" ] || { echo "FEJL: fandt ikke vibe-acp i $ASSET"; exit 1; }
+install -m 755 "$VIBE_BIN" "$HOME/.local/bin/vibe-acp"
+rm -rf "$TMP"
+echo "vibe-acp $VIBE_TAG installeret i $HOME/.local/bin/vibe-acp"
 
 echo "==> Installerer vibe-jolla"
 mkdir -p "$BIN"
@@ -44,7 +59,8 @@ cat <<EOF
 
 Færdig. På Jolla Phone 2026:
   export PATH="$HOME/.local/bin:$BIN:\$PATH"
-  vibe                       # én gang: log ind i browseren (gemmes i ~/.vibe)
+  # Første kørsel: vibe-acp viser et login-link (OIDC device flow) — åbn det
+  # i telefonens browser; login gemmes i ~/.vibe og bruges af både app og CLI.
   vibe-jolla "ret fejlen i main.py" --cwd ~/Documents/mitprojekt
   # eller åbn GUI-appen "Skrynja 3" fra app-menuen
 EOF
