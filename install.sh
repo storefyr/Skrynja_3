@@ -44,7 +44,7 @@ cat <<EOF
 
 Færdig. På Jolla Phone 2026:
   export PATH="$HOME/.local/bin:$BIN:\$PATH"
-  export MISTRAL_API_KEY=...   # eller kør 'vibe' én gang for at logge ind
+  vibe                       # én gang: log ind i browseren (gemmes i ~/.vibe)
   vibe-jolla "ret fejlen i main.py" --cwd ~/Documents/mitprojekt
   # eller åbn GUI-appen "Skrynja 3" fra app-menuen
 EOF

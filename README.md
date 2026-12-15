@@ -33,10 +33,13 @@ sh ~/Documents/Skrynja_3/install.sh
 
 ```sh
 export PATH="$HOME/.local/bin:$HOME/bin:$PATH"
-export MISTRAL_API_KEY=...        # eller kør 'vibe' én gang for at logge ind
+vibe                              # én gang: log ind i browseren (gemmes i ~/.vibe)
 vibe-jolla "ret fejlen i main.py" --cwd ~/Documents/mitprojekt
 vibe-jolla --no-auto-approve      # interaktiv session, godkend hver tilladelse
 ```
+
+`vibe-acp` henter login fra `~/.vibe`; `MISTRAL_API_KEY` i miljøet bruges kun
+som alternativ (samme mønster som Skrynja_2).
 
 ## GUI-app (Sailfish OS)
 
