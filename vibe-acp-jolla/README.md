@@ -16,10 +16,14 @@ Protocol (vibe-acp). Ren Python 3, målrettet Sailfish OS på Jolla Phone 2026
 ## Kørsel (efter install.sh)
 
 ```sh
+vibe                              # én gang: log ind i browseren (gemmes i ~/.vibe)
 vibe-jolla "ret fejlen i main.py" --cwd ~/Documents/mitprojekt
 vibe-jolla                       # interaktiv tilstand
 vibe-jolla --no-auto-approve     # godkend hver tilladelse manuelt
 ```
+
+`vibe-acp` henter login fra `~/.vibe`; `MISTRAL_API_KEY` i miljøet bruges kun
+som alternativ.
 
 Direkte uden wrapper:
 
